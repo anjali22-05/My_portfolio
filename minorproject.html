@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Our portfolio</title>
+  <style>
+    /* Reset and base */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    nav {
+      background: rgba(0, 0, 0, 0.5);
+      padding: 1rem 2rem;
+      position: fixed;
+      width: 100%;
+      top: 0;
+      left: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1000;
+      backdrop-filter: blur(10px);
+    }
+    nav h1 {
+      font-weight: 700;
+      font-size: 1.5rem;
+      letter-spacing: 2px;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+    }
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.3s ease;
+    }
+    nav ul li a:hover {
+      color: #ffdd57;
+    }
+    main {
+      flex: 1;
+      padding-top: 80px; /* nav height */
+    }
+    section {
+      max-width: 900px;
+      margin: 3rem auto;
+      padding: 2rem;
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+      backdrop-filter: blur(5px);
+    }
+    h2 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      text-align: center;
+      color: #ffdd57;
+      text-shadow: 0 0 8px #ffdd57;
+    }
+    p {
+      font-size: 1.1rem;
+      line-height: 1.6;
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+    .btn {
+      display: inline-block;
+      background: #ffdd57;
+      color: #222;
+      padding: 0.75rem 2rem;
+      border-radius: 30px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background 0.3s ease;
+      box-shadow: 0 4px 12px rgba(255, 221, 87, 0.5);
+      margin: 0 auto;
+      display: block;
+      width: fit-content;
+    }
+    .btn:hover {
+      background: #f0c419;
+      box-shadow: 0 6px 20px rgba(240, 196, 25, 0.7);
+    }
+    /* About section */
+    .about-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      align-items: center;
+      justify-content: center;
+    }
+    .about-text {
+      flex: 1 1 300px;
+      min-width: 280px;
+    }
+    .about-text p {
+      text-align: left;
+    }
+    .about-image {
+      flex: 1 1 280px;
+      min-width: 280px;
+      max-width: 320px;
+      border-radius: 50%;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+    }
+    .about-image img {
+      width: 100%;
+      display: block;
+      border-radius: 50%;
+      filter: drop-shadow(0 0 5px #ffdd57);
+      transition: transform 0.3s ease;
+    }
+    .about-image img:hover {
+      transform: scale(1.05);
+    }
+    /* Projects grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(280px,1fr));
+      gap: 2rem;
+    }
+    .project-card {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+    }
+    .project-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 12px 32px rgba(255, 221, 87, 0.7);
+    }
+    .project-card img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      display: block;
+    }
+    .project-content {
+      padding: 1rem;
+      color: #fff;
+    }
+    .project-content h3 {
+      margin-bottom: 0.5rem;
+      color: #ffdd57;
+    }
+    .project-content p {
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+      color: #ddd;
+    }
+    .project-content a {
+      color: #ffdd57;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .project-content a:hover {
+      text-decoration: underline;
+    }
+    /* Contact form */
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    label {
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+      display: block;
+    }
+    input, textarea {
+      padding: 0.75rem;
+      border-radius: 8px;
+      border: none;
+      font-size: 1rem;
+      resize: vertical;
+    }
+    input:focus, textarea:focus {
+      outline: 2px solid #ffdd57;
+      background: #fff;
+      color: #222;
+    }
+    button {
+      background: #ffdd57;
+      border: none;
+      padding: 0.75rem;
+      font-weight: 700;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+      color: #222;
+      font-size: 1.1rem;
+    }
+    button:hover {
+      background: #f0c419;
+    }
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 1rem;
+      background: rgba(0,0,0,0.5);
+      font-size: 0.9rem;
+      color: #ccc;
+      margin-top: auto;
+    }
+    /* Responsive */
+    @media (max-width: 600px) {
+      .about-container {
+        flex-direction: column;
+      }
+      nav ul {
+        gap: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <h1>My Portfolio</h1>
+    <ul>
+      <li><a href="#hero">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <section id="hero">
+      <h2>Welcome to My World</h2>
+      <p>Crafting digital experiences with passion and creativity.</p>
+      <a href="#about" class="btn">Explore More</a>
+    </section>
+
+    <section id="about">
+      <h2>About Me</h2>
+      <div class="about-container">
+        <div class="about-image">
+          <img src="https://placehold.co/320x320?text=Your+Photo" alt="Portrait of me" />
+        </div>
+        <div class="about-text">
+          <p>I'm Harsh verma specializing in creating beautiful, user-friendly web pages. With years of experience in HTML, CSS, and JavaScript, I thrive on bringing ideas to life through code. When not coding, you'll find me exploring new design trends or hiking in the mountains.</p>
+          <p>Let's collaborate and build something amazing together!</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2>My Projects</h2>
+      <div class="projects-grid">
+        <div class="project-card">
+          <img src="https://placehold.co/400x160?text=E-Commerce+Project" alt="E-Commerce Project Screenshot" />
+          <div class="project-content">
+            <h3>E-Commerce Platform</h3>
+            <p>A full-stack online store with user authentication and payment integration.</p>
+            <a href="#">View Project</a>
+          </div>
+        </div>
+        <div class="project-card">
+          <img src="https://placehold.co/400x160?text=Weather+App" alt="Weather App Screenshot" />
+          <div class="project-content">
+            <h3>Weather Dashboard</h3>
+            <p>Real-time weather app with location-based forecasts and beautiful visualizations.</p>
+            <a href="#">View Project</a>
+          </div>
+        </div>
+        <div class="project-card">
+          <img src="https://placehold.co/400x160?text=Task+Manager" alt="Task Manager App Screenshot" />
+          <div class="project-content">
+            <h3>Task Manager</h3>
+            <p>Productivity app with drag-and-drop functionality and team collaboration features.</p>
+            <a href="#">View Project</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Get In Touch</h2>
+      <form id="contactForm">
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name" required placeholder="Your name" />
+
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" required placeholder="Your email" />
+
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="5" required placeholder="Your message"></textarea>
+
+        <button type="submit">Send Message</button>
+      </form>
+    </section>
+  </main>
+
+
+  <script>
+    // Smooth scroll for nav links
+    document.querySelectorAll('nav ul li a').forEach(link => {
+      link.addEventListener('click', e => {
+        e.preventDefault();
+        const targetId = link.getAttribute('href').substring(1);
+        const targetSection = document.getElementById(targetId);
+        if (targetSection) {
+          targetSection.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    });
+
+    // Simple form submission alert
+    document.getElementById('contactForm').addEventListener('submit', e => {
+      e.preventDefault();
+      alert('Thank you for your message! I will get back to you soon.');
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>
